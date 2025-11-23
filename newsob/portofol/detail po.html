@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGESTHI UTOMO - Jurnalis | ONEBE NEWS</title>
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Google Fonts - Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Link ke file CSS utama (untuk header, footer, dll.) -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- CSS Khusus untuk Halaman Profil -->
+    <style>
+        /* --- GAYA KHUSUS HALAMAN PROFIL JURNALIS --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #ffffff; /* Diubah menjadi putih */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .profile-page {
+            padding: 80px 0;
+            background: #ffffff; /* Diubah menjadi putih */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-page::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* DIHAPUS: background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(10,36,99,0.03)" stroke-width="1"/></svg>'); */
+            z-index: 0;
+        }
+
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- MODIFIED: Style untuk tombol close --- */
+        #close-profile-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.1);
+            border: none;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10; /* Pastikan berada di atas */
+        }
+
+        #close-profile-btn:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Gaya untuk judul "Portfolio" di sisi kiri - lebih besar */
+        .page-header-title {
+            margin-bottom: 40px;
+        }
+
+        .page-header-title h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 52px; /* Diperbesar */
+            font-weight: 700;
+            color: #0a2463;
+            margin: 0;
+        }
+        
+        /* Bagian Utama: Foto dan Teks */
+        .profile-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .profile-photo {
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .profile-photo img {
+            width: 300px;
+            height: 533px; /* Aspek rasio 9:16 */
+            object-fit: cover;
+            border-radius: 0; /* Sudut lancip */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .profile-text {
+            flex-grow: 1;
+            max-width: 700px;
+        }
+        
+        /* Nama jurnalis dibuat sedikit lebih kecil */
+        .profile-text h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 36px; /* Diperkecil */
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 10px;
+        }
+        
+        .profile-text .role {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0a2463;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-text .role i {
+            margin-right: 10px;
+            color: #0a2463;
+        }
+        
+        .profile-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #495057;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        /* Gaya untuk ikon media sosial di bawah bio - sama seperti footer */
+        .social-links-below {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links-below a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        /* Warna latar untuk setiap ikon - sama seperti footer */
+        .social-links-below .facebook-link {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        .social-links-below .twitter-link {
+            background-color: #1da1f2;
+            color: white;
+        }
+
+        .social-links-below .instagram-link {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+        }
+
+        .social-links-below .linkedin-link {
+            background-color: #0077b5;
+            color: white;
+        }
+
+        .social-links-below .email-link {
+            background-color: #ea4335;
+            color: white;
+        }
+        
+        .social-links-below a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Gaya Umum untuk Setiap Bagian */
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #0a2463;
+            border-radius: 2px;
+        }
+
+        /* Bagian Penghargaan */
+        .awards-section {
+            margin-bottom: 60px;
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .award-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .award-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .award-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #e9ecef;
+        }
+        
+        .award-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 10px;
+        }
+        
+        .view-detail-btn {
+            background-color: #0a2463;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .view-detail-btn:hover {
+            background-color: #071846;
+        }
+
+        /* Bagian Skills */
+        .skills-section {
+            margin-bottom: 60px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-item {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .skill-item i {
+            font-size: 40px;
+            color: #0a2463;
+            margin-bottom: 15px;
+        }
+        
+        .skill-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a2463;
+        }
+
+        /* Gaya untuk Galeri Proyek */
+        .project-gallery-section {
+            margin-bottom: 60px;
+        }
+
+        .project-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Bagian Artikel Pilihan */
+        .portfolio-section {
+            margin-bottom: 60px;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background-color: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .portfolio-content {
+            padding: 20px;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a2463;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-content p {
+            font-size: 14px;
+            color: #6c757d;
+            text-align: left; /* Override justify */
+        }
+
+        /* Footer Styles - Ditambahkan dari halaman pertama */
+        footer {
+            background-color: #0a2463;
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #D92818;
+        }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        /* Social links untuk footer - ditambahkan dari halaman pertama */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links .facebook-link {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        .social-links .twitter-link {
+            background-color: #1da1f2;
+            color: white;
+        }
+
+        .social-links .instagram-link {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+        }
+
+        .social-links .youtube-link {
+            background-color: #FF0000;
+            color: white;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Newsletter Form Styles */
+        .footer-section form input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-section form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-section form button {
+            background-color: #D92818;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-section form button:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-main {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .profile-photo img {
+                width: 250px;
+                height: 444px;
+            }
+
+            .profile-text {
+                text-align: center;
+                max-width: 100%;
+            }
+            .profile-text p {
+                text-align: center;
+            }
+            
+            .page-header-title h1 {
+                font-size: 32px; /* Ukuran judul di mobile */
+                text-align: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Utama -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i data-feather="file-text"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">ONEBE</span>
+                            <span class="logo-sub">news</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search news...">
+                        <i data-feather="search"></i>
+                    </div>
+                </div>
+                <div class="hamburger-menu">
+                    <i data-feather="menu"></i>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="active"><a href="index.html">Home</a></li>
+                    <li><a href="world.html">World</a></li>
+                    <li><a href="economy.html">Economy</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="sport.html">Sport</a></li>
+                    <li><a href="entertaiment.html">Entertaiment</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="politics.html">Politics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-feather="file-text"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">ONEBE</span>
+                        <span class="logo-sub">news</span>
+                    </div>
+                </div>
+            </a>
+            <div class="close-menu">
+                <i data-feather="x"></i>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-heading">Menu</div>
+        <ul class="mobile-nav-menu">
+            <li><a href="org.html"><i data-feather="git-branch" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Organizational Structure</a></li>
+            <li><a href="../hamburger/donate.html"><i data-feather="heart" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Donate</a></li>
+            <li><a href="submith.html"><i data-feather="send" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Submit News</a></li>
+            <li><a href="contacts.html"><i data-feather="mail" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Contact Us</a></li>
+            <li><a href="login.html"><i data-feather="log-in" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Login</a></li>
+            <li><a href="subscribe.html"><i data-feather="star" style="font-size: 20px; vertical-align: middle; margin-right: 10px;"></i>Subscribe</a></li>
+        </ul>
+
+        <div class="mobile-nav-heading">Categories</div>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="world.html">World</a></li>
+            <li><a href="economy.html">Economy</a></li>
+            <li><a href="../category/technology.html">Technology</a></li>
+            <li><a href="sport.html">Sport</a></li>
+            <li><a href="entertaiment.html">Entertaiment</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="politics.html">Politics</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <!-- Konten Utama Halaman Profil -->
+    <main class="profile-page">
+        <div class="profile-container">
+            <!-- MODIFIED: Tombol Close untuk kembali ke halaman sebelumnya -->
+            <button id="close-profile-btn" title="Kembali">
+                <i data-feather="x"></i>
+            </button>
+
+            <!-- Judul "Portfolio" di sisi kiri -->
+            <div class="page-header-title">
+                <h1>Portfolio</h1>
+            </div>
+
+            <!-- Bagian Utama: Foto dan Teks -->
+            <div class="profile-main">
+                <div class="profile-photo">
+                    <img src="https://picsum.photos/seed/ngesthi-utomo-professional-portrait/300/533.jpg" alt="NGESTHI UTOMO">
+                </div>
+                <div class="profile-text">
+                    <h1>NGESTHI UTOMO</h1>
+                    <p class="role"><i data-feather="edit"></i> Editor & Jurnalis Senior</p>
+                    <p>Tomo adalah seorang jurnalis veteran dengan pengalaman lebih dari 15 tahun di bidang politik dan isu sosial. Fokusnya adalah pada jurnalisme data dan investigasi mendalam untuk memberikan suara pada mereka yang tidak terdengar. Dedikasinya pada kebenaran dan etika menjadikannya salah satu tokoh kunci di PortalBerita, selalu berusaha untuk memberikan berita yang tidak hanya akurat, tetapi juga bermakna dan dapat dipertanggungjawabkan.</p>
+                    
+                    <!-- Ikon Media Sosial dengan Feather Icons - sama seperti footer -->
+                    <div class="social-links-below">
+                        <a href="https://facebook.com" target="_blank" title="Facebook" class="facebook-link">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" title="Twitter" class="twitter-link">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" title="Instagram" class="instagram-link">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" title="LinkedIn" class="linkedin-link">
+                            <i data-feather="linkedin"></i>
+                        </a>
+                        <a href="mailto:ngesthi.u@portalberita.co.id" title="Email" class="email-link">
+                            <i data-feather="mail"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Penghargaan -->
+            <section class="awards-section">
+                <h2 class="section-title">Penghargaan</h2>
+                <div class="awards-grid">
+                    <div class="award-card">
+                        <img src="https://picsum.photos/seed/award1/200/200.jpg" alt="Author Professional">
+                        <h3>Anugerah Jurnalisme Indonesia</h3>
+                        <button class="view-detail-btn">Lihat Detail</button>
+                    </div>
+                    <div class="award-card">
+                        <img src="https://picsum.photos/seed/award2/200/200.jpg" alt="Ballon d'Or">
+                        <h3>HKPCC Awards</h3>
+                        <button class="view-detail-btn">Lihat Detail</button>
+                    </div>
+                    <div class="award-card">
+                        <img src="https://picsum.photos/seed/award3/200/200.jpg" alt="Anugerah Jurnalisme">
+                        <h3>Best Investigative Report</h3>
+                        <button class="view-detail-btn">Lihat Detail</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Skills -->
+            <section class="skills-section">
+                <h2 class="section-title">Keahlian</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i data-feather="search"></i>
+                        <h3>Investigasi</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i data-feather="edit"></i>
+                        <h3>Penulisan</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i data-feather="bar-chart-2"></i>
+                        <h3>Jurnalisme Data</h3>
+                    </div>
+                    <div class="skill-item">
+                        <i data-feather="video"></i>
+                        <h3>Produksi Video</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Galeri Proyek -->
+            <section class="project-gallery-section">
+                <h2 class="section-title">Galeri Proyek</h2>
+                <div class="project-gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-investigasi-dana-desa/400/300.jpg" alt="Proyek Investigasi Dana Desa">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-dokumenter-perubahan-iklim/400/300.jpg" alt="Proyek Dokumenter Perubahan Iklim">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-esai-foto-pendidikan/400/300.jpg" alt="Proyek Esai Foto Pendidikan">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-wawancara-eksklusif/400/300.jpg" alt="Proyek Wawancara Eksklusif">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-cover-debat-pemilu/400/300.jpg" alt="Proyek Liputan Debat Pemilu">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/project-foto-jurnalistik-bencana/400/300.jpg" alt="Proyek Foto Jurnalistik Bencana">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Bagian Artikel Pilihan -->
+            <section class="portfolio-section">
+                <h2 class="section-title">Artikel Pilihan</h2>
+                <div class="portfolio-grid">
+                    <a href="portfolio-article1.html" class="portfolio-item">
+                        <img src="https://picsum.photos/seed/portfolio1/400/200.jpg" alt="Portfolio Item 1">
+                        <div class="portfolio-content">
+                            <h3>Investigasi: Korupsi Dana Desa</h3>
+                            <p>Laporan investigasi mendalam tentang penyelewengan dana desa di Jawa Timur.</p>
+                        </div>
+                    </a>
+                    <a href="portfolio-article2.html" class="portfolio-item">
+                        <img src="https://picsum.photos/seed/portfolio2/400/200.jpg" alt="Portfolio Item 2">
+                        <div class="portfolio-content">
+                            <h3>Esai Foto: Pendidikan di Perbatasan</h3>
+                            <p>Dokumentasi kondisi sekolah di daerah perbatasan Indonesia-Papua Nugini.</p>
+                        </div>
+                    </a>
+                    <a href="portfolio-article3.html" class="portfolio-item">
+                        <img src="https://picsum.photos/seed/portfolio3/400/200.jpg" alt="Portfolio Item 3">
+                        <div class="portfolio-content">
+                            <h3>Dokumenter: Dampak Perubahan Iklim</h3>
+                            <p>Film pendek tentang bagaimana perubahan iklim mempengaruhi nelayan di pesisir.</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer yang sama seperti pada kode pertama -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ONEBE NEWS</h3>
+                    <p>Delivering reliable and timely news coverage from around the world since 2010. Our commitment to journalistic excellence ensures you stay informed on the stories that matter.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/onebenews" class="facebook-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/onebenews" class="twitter-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/onebenews" class="instagram-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/onebenews" class="youtube-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="world.html">World</a></li>
+                        <li><a href="economy.html">Business</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="entertainment.html">Entertainment</a></li>
+                        <li><a href="science.html">Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get the latest news delivered directly to your inbox</p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; border: none; margin-bottom: 10px;">
+                        <button type="submit" style="background-color: #ffffff; color: #0a2463; border: none; padding: 10px 15px; cursor: pointer; font-weight: 500;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+               <p>© 2025 ONEBE NEWS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link ke file JS utama (untuk menu mobile) -->
+    <script src="js/script.js"></script>
+    
+    <!-- Initialize Feather Icons & Close Button Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inisialisasi Feather Icons
+            feather.replace();
+
+            // --- MODIFIED: Script untuk tombol close ---
+            const closeProfileBtn = document.getElementById('close-profile-btn');
+            
+            // Tambahkan event listener untuk tombol close
+            closeProfileBtn.addEventListener('click', function() {
+                // Kembali ke halaman sebelumnya
+                window.history.back();
+            });
+        });
+    </script>
+</body>
+</html>

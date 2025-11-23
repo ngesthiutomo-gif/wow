@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - ONEBE News</title>
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Google Fonts: Roboto & Roboto Slab -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GAYA UMUM --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #ffffff; /* Changed to white */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #0a2463;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Roboto Slab', serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background-color: #ffffff;
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            position: relative;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 15px;
+            color: #777;
+        }
+
+        .hamburger-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Navigation Styles */
+        nav {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e0e0e0;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: #0a2463;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close-menu {
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .mobile-nav-heading {
+            padding: 10px 15px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 10px;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            padding: 0;
+        }
+
+        .mobile-nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            transition: background-color 0.2s;
+        }
+
+        .mobile-nav-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav-menu a svg {
+            margin-right: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Footer Styles - Updated to match the first page */
+        footer {
+            background-color: #0a2463;
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #D92818;
+        }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links .facebook-link {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        .social-links .twitter-link {
+            background-color: #1da1f2;
+            color: white;
+        }
+
+        .social-links .instagram-link {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+        }
+
+        .social-links .youtube-link {
+            background-color: #FF0000;
+            color: white;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Newsletter Form Styles */
+        .footer-section form input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-section form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-section form button {
+            background-color: #D92818;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-section form button:hover {
+            background-color: #b71c1c;
+        }
+
+        /* --- GAYA KHUSUS HALAMAN BERLANGGANAN --- */
+        .subscribe-page {
+            padding: 80px 0;
+            background: #ffffff; /* Changed to white */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-page::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: none; /* Removed pattern */
+            z-index: 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #0a2463;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #0a2463;
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        .subscribe-main-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+        }
+
+        .pricing-tiers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tier-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .tier-card.featured {
+            border: 2px solid #0a2463;
+            transform: scale(1.05);
+        }
+
+        .tier-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .tier-header {
+            background-color: #0a2463;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .tier-card.featured .tier-header {
+            background: linear-gradient(135deg, #0a2463, #1e49a6);
+        }
+
+        .tier-name {
+            font-family: 'Roboto Slab', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tier-price {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .tier-price span {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .tier-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-description {
+            font-size: 16px;
+            color: #6c757d;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .tier-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .tier-features li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .tier-features li svg {
+            color: #0a2463;
+            margin-right: 10px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .tier-button {
+            background-color: #f8f9fa;
+            color: #0a2463;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .tier-card.featured .tier-button {
+            background-color: #0a2463;
+            color: white;
+            border-color: #0a2463;
+        }
+
+        .tier-button:hover {
+            background-color: #e9ecef;
+            color: #0a2463;
+        }
+
+        .tier-card.featured .tier-button:hover {
+            background-color: #071846;
+            color: white;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-header {
+            background-color: #0a2463;
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .faq-header h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .faq-header h2 svg {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .faq-content {
+            padding: 30px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e9ecef;
+            padding: 20px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a2463;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #071846;
+        }
+
+        .faq-question svg {
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            font-size: 16px;
+            color: #6c757d;
+            margin-top: 15px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        /* Payment Modal Styles */
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .payment-modal.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .payment-modal-content {
+            background-color: #ffffff;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .payment-modal.active .payment-modal-content {
+            transform: scale(1);
+        }
+
+        .payment-modal-header {
+            background-color: #0a2463;
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-modal-header h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-payment-modal {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-modal-body {
+            padding: 30px;
+        }
+
+        .selected-plan {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #0a2463;
+        }
+
+        .selected-plan h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a2463;
+            margin-bottom: 5px;
+        }
+
+        .selected-plan p {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .payment-methods h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #0a2463;
+            background-color: rgba(10, 36, 99, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: #0a2463;
+            background-color: rgba(10, 36, 99, 0.1);
+        }
+
+        .payment-method-icon {
+            width: 50px;
+            height: 35px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .payment-method-icon svg {
+            font-size: 24px;
+            color: #0a2463;
+        }
+
+        .payment-method-info {
+            flex-grow: 1;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .payment-method-desc {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .payment-method-radio {
+            width: 20px;
+            height: 20px;
+            accent-color: #0a2463;
+        }
+
+        .card-details {
+            display: none;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .card-details.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Roboto', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0a2463;
+            box-shadow: 0 0 0 3px rgba(10, 36, 99, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cancel-btn {
+            padding: 12px 24px;
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .confirm-payment-btn {
+            padding: 12px 24px;
+            background-color: #0a2463;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .confirm-payment-btn:hover {
+            background-color: #071846;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(10, 36, 99, 0.05);
+            border-radius: 8px;
+        }
+
+        .security-note svg {
+            color: #0a2463;
+            margin-right: 10px;
+        }
+
+        .security-note p {
+            font-size: 14px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .pricing-tiers {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .tier-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: row;
+                gap: 0;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            nav {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .tier-header {
+                padding: 15px;
+            }
+
+            .tier-content {
+                padding: 20px;
+            }
+
+            .faq-header {
+                padding: 15px 20px;
+            }
+
+            .faq-content {
+                padding: 20px;
+            }
+
+            .payment-modal-content {
+                width: 95%;
+                margin: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            /* Ensure hamburger menu is visible on desktop */
+            .hamburger-menu {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i data-feather="file-text"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">ONEBE</span>
+                            <span class="logo-sub">news</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search news...">
+                        <i data-feather="search"></i>
+                    </div>
+                </div>
+                <div class="hamburger-menu">
+                    <i data-feather="menu"></i>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">World</a></li>
+                    <li><a href="../category/economy.html">Economy</a></li>
+                    <li><a href="../category/technology.html">Technology</a></li>
+                    <li><a href="../category/sport.html">Sport</a></li>
+                    <li><a href="../category/entertaiment.html">Entertainment</a></li>
+                    <li><a href="../category/culture.html">Culture</a></li>
+                    <li><a href="../category/politics.html">Politics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-feather="file-text"></i>
+                    </div>
+                    <div class="logo-text">
+                         <span class="logo-main">ONEBE</span>
+                         <span class="logo-sub">news</span>
+                    </div>
+                </div>
+            </a>
+            <div class="close-menu">
+                <i data-feather="x"></i>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-heading">Menu</div>
+         <ul class="mobile-nav-menu">
+            <li><a href="../hamburger/org.html"><i data-feather="git-branch" style="width: 20px; height: 20px; margin-right: 10px;"></i>Organizational Structure</a></li>
+            <li><a href="../hamburger/donate.html"><i data-feather="heart" style="width: 20px; height: 20px; margin-right: 10px;"></i>Donation</a></li>
+            <li><a href="../hamburger/submith.html"><i data-feather="send" style="width: 20px; height: 20px; margin-right: 10px;"></i>Submit News</a></li>
+            <li><a href="../hamburger/contacts.html"><i data-feather="mail" style="width: 20px; height: 20px; margin-right: 10px;"></i>Contact Us</a></li>
+            <li><a href="../hamburger/login.html"><i data-feather="log-in" style="width: 20px; height: 20px; margin-right: 10px;"></i>Login</a></li>
+            <li><a href="../hamburger/subscribe.html"><i data-feather="star" style="width: 20px; height: 20px; margin-right: 10px;"></i>Subscribe</a></li>
+        </ul>
+
+        <div class="mobile-nav-heading">Categories</div>
+         <ul class="mobile-nav-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">World</a></li>
+            <li><a href="../category/economy.html">Economy</a></li>
+            <li><a href="../category/technology.html">Technology</a></li>
+            <li><a href="../category/sport.html">Sport</a></li>
+            <li><a href="../category/eintertaiment.html">Entertainment</a></li>
+            <li><a href="../category/culture.html">Culture</a></li>
+            <li><a href="../category/politics.html">Politics</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <!-- Main Content - Subscribe Page -->
+    <main class="subscribe-page">
+        <div class="container">
+            <div class="page-header">
+                <div class="subscribe-main-icon">
+                    <i data-feather="award"></i>
+                </div>
+                <h1 class="page-title">Support Independent Journalism</h1>
+                <p class="page-subtitle">Get full access to all exclusive content, enjoy an ad-free reading experience, and support us in producing quality journalism that makes an impact.</p>
+            </div>
+            
+            <div class="pricing-tiers">
+                <!-- Package 1: Free -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <h3 class="tier-name">Free Newsletter</h3>
+                    </div>
+                    <div class="tier-content">
+                        <p class="tier-description">Stay updated with selected news every week.</p>
+                        <ul class="tier-features">
+                            <li><i data-feather="check-circle"></i> Weekly newsletter</li>
+                            <li><i data-feather="check-circle"></i> Access to 3 free articles/month</li>
+                            <li><i data-feather="check-circle"></i> Latest news updates</li>
+                        </ul>
+                        <a href="#" class="tier-button" data-plan="Free Newsletter" data-price="Free">Subscribe</a>
+                    </div>
+                </div>
+
+                <!-- Package 2: Supporter (Paid) -->
+                <div class="tier-card featured">
+                    <div class="tier-header">
+                        <h3 class="tier-name">Supporter</h3>
+                        <div class="tier-price">$9.99 <span>/ month</span></div>
+                    </div>
+                    <div class="tier-content">
+                        <p class="tier-description">Support us and enjoy full ad-free access.</p>
+                        <ul class="tier-features">
+                            <li><i data-feather="check-circle"></i> All Free Newsletter features</li>
+                            <li><i data-feather="check-circle"></i> Unlimited access to all articles</li>
+                            <li><i data-feather="check-circle"></i> Ad-free experience</li>
+                            <li><i data-feather="check-circle"></i> Access to exclusive articles</li>
+                        </ul>
+                        <a href="#" class="tier-button" data-plan="Supporter" data-price="$9.99/month">Choose Supporter</a>
+                    </div>
+                </div>
+
+                <!-- Package 3: Premium (Paid) -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <h3 class="tier-name">Premium</h3>
+                        <div class="tier-price">$19.99 <span>/ month</span></div>
+                    </div>
+                    <div class="tier-content">
+                        <p class="tier-description">Get all of the benefits and privileges of a loyal supporter.</p>
+                        <ul class="tier-features">
+                            <li><i data-feather="check-circle"></i> All Supporter features</li>
+                            <li><i data-feather="check-circle"></i> Access to in-depth investigative work</li>
+                            <li><i data-feather="check-circle"></i> Download articles for offline reading</li>
+                            <li><i data-feather="check-circle"></i> Download special edition newsletters</li>
+                            <li><i data-feather="check-circle"></i> Access to exclusive community forum</li>
+                        </ul>
+                        <a href="#" class="tier-button" data-plan="Premium" data-price="$19.99/month">Choose Premium</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <div class="faq-header">
+                    <h2>
+                        <i data-feather="help-circle"></i>
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+                <div class="faq-content">
+                    <div class="faq-item">
+                        <div class="faq-question">How do I subscribe? <i data-feather="chevron-down"></i></div>
+                        <div class="faq-answer">Click on any subscription button and follow the payment steps. You can use various international payment methods such as credit cards, PayPal, Apple Pay, Google Pay, and more.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Can I cancel my subscription anytime? <i data-feather="chevron-down"></i></div>
+                        <div class="faq-answer">Of course. You can cancel your subscription at any time through your account page. There are no penalty fees.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Is there a discount for annual subscriptions? <i data-feather="chevron-down"></i></div>
+                        <div class="faq-answer">Yes, we offer a 20% discount for annual subscriptions. This option is available on the payment page.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <div class="payment-modal-header">
+                <h3>Complete Your Subscription</h3>
+                <button class="close-payment-modal" id="closePaymentModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="payment-modal-body">
+                <div class="selected-plan">
+                    <h4>Selected Plan</h4>
+                    <p id="selectedPlanName">Supporter</p>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>Choose Payment Method</h4>
+                    
+                    <!-- Credit/Debit Card -->
+                    <div class="payment-method" data-method="card">
+                        <div class="payment-method-icon">
+                            <i data-feather="credit-card"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Credit/Debit Card</div>
+                            <div class="payment-method-desc">Visa, Mastercard, American Express</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="card">
+                    </div>
+                    
+                    <!-- Card Details Form -->
+                    <div class="card-details" id="cardDetails">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Cardholder Name</label>
+                            <input type="text" id="cardName" class="form-control" placeholder="John Doe">
+                        </div>
+                    </div>
+                    
+                    <!-- PayPal -->
+                    <div class="payment-method" data-method="paypal">
+                        <div class="payment-method-icon">
+                            <i data-feather="dollar-sign"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">PayPal</div>
+                            <div class="payment-method-desc">Fast and secure payment</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="paypal">
+                    </div>
+                    
+                    <!-- Apple Pay -->
+                    <div class="payment-method" data-method="applepay">
+                        <div class="payment-method-icon">
+                            <i data-feather="smartphone"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Apple Pay</div>
+                            <div class="payment-method-desc">Pay with Apple devices</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="applepay">
+                    </div>
+                    
+                    <!-- Google Pay -->
+                    <div class="payment-method" data-method="googlepay">
+                        <div class="payment-method-icon">
+                            <i data-feather="chrome"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Google Pay</div>
+                            <div class="payment-method-desc">Quick and easy payment</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="googlepay">
+                    </div>
+                    
+                    <!-- Bank Transfer -->
+                    <div class="payment-method" data-method="bank">
+                        <div class="payment-method-icon">
+                            <i data-feather="briefcase"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Bank Transfer</div>
+                            <div class="payment-method-desc">Direct bank transfer</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="bank">
+                    </div>
+                </div>
+                
+                <div class="security-note">
+                    <i data-feather="shield"></i>
+                    <p>Your payment information is secure and encrypted. We comply with PCI DSS standards to ensure your data is protected.</p>
+                </div>
+            </div>
+            <div class="payment-modal-footer">
+                <button class="cancel-btn" id="cancelPayment">Cancel</button>
+                <button class="confirm-payment-btn" id="confirmPayment">Complete Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - Updated to match the first page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ONEBE NEWS</h3>
+                    <p>Delivering reliable and timely news coverage from around the world since 2010. Our commitment to journalistic excellence ensures you stay informed on the stories that matter.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/onebenews" class="facebook-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/onebenews" class="twitter-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/onebenews" class="instagram-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/onebenews" class="youtube-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="world.html">World</a></li>
+                        <li><a href="economy.html">Business</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="entertainment.html">Entertainment</a></li>
+                        <li><a href="science.html">Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get the latest news delivered directly to your inbox</p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; border: none; margin-bottom: 10px;">
+                        <button type="submit" style="background-color: #ffffff; color: #0a2463; border: none; padding: 10px 15px; cursor: pointer; font-weight: 500;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 ONEBE NEWS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded');
+            
+            // Initialize Feather Icons
+            feather.replace();
+            
+            // Get elements
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.overlay');
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            // Payment modal elements
+            const paymentModal = document.getElementById('paymentModal');
+            const closePaymentModal = document.getElementById('closePaymentModal');
+            const cancelPayment = document.getElementById('cancelPayment');
+            const confirmPayment = document.getElementById('confirmPayment');
+            const selectedPlanName = document.getElementById('selectedPlanName');
+            const cardDetails = document.getElementById('cardDetails');
+            
+            console.log('Elements found:', {
+                hamburgerMenu: !!hamburgerMenu,
+                closeMenu: !!closeMenu,
+                mobileNav: !!mobileNav,
+                overlay: !!overlay,
+                paymentModal: !!paymentModal
+            });
+            
+            // Check if elements exist
+            if (!hamburgerMenu || !closeMenu || !mobileNav || !overlay) {
+                console.error('One or more menu elements not found');
+                return;
+            }
+            
+            // Function to open mobile menu
+            function openMobileMenu() {
+                console.log('Opening menu');
+                mobileNav.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Function to close mobile menu
+            function closeMobileMenu() {
+                console.log('Closing menu');
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // Event listeners for mobile menu
+            hamburgerMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Hamburger clicked');
+                openMobileMenu();
+            });
+            
+            closeMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Close clicked');
+                closeMobileMenu();
+            });
+            
+            overlay.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Overlay clicked');
+                closeMobileMenu();
+            });
+            
+            // Close menu when clicking on a link
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-menu a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    console.log('Link clicked:', e.target.textContent);
+                    closeMobileMenu();
+                });
+            });
+            
+            // FAQ accordion
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close other open items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Payment modal functionality
+            const tierButtons = document.querySelectorAll('.tier-button');
+            
+            tierButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const planName = this.getAttribute('data-plan');
+                    const planPrice = this.getAttribute('data-price');
+                    
+                    // Update selected plan display
+                    selectedPlanName.textContent = `${planName} - ${planPrice}`;
+                    
+                    // Show payment modal
+                    paymentModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close payment modal
+            function closePaymentModalFunc() {
+                paymentModal.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Reset form
+                document.querySelectorAll('.payment-method').forEach(method => {
+                    method.classList.remove('selected');
+                });
+                cardDetails.classList.remove('active');
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('expiryDate').value = '';
+                document.getElementById('cvv').value = '';
+                document.getElementById('cardName').value = '';
+            }
+            
+            closePaymentModal.addEventListener('click', closePaymentModalFunc);
+            cancelPayment.addEventListener('click', closePaymentModalFunc);
+            
+            // Payment method selection
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    
+                    // Check radio button
+                    const radio = this.querySelector('.payment-method-radio');
+                    radio.checked = true;
+                    
+                    // Show/hide card details based on selection
+                    const selectedMethod = this.getAttribute('data-method');
+                    if (selectedMethod === 'card') {
+                        cardDetails.classList.add('active');
+                    } else {
+                        cardDetails.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Confirm payment
+            confirmPayment.addEventListener('click', function() {
+                const selectedMethod = document.querySelector('.payment-method.selected');
+                
+                if (!selectedMethod) {
+                    alert('Please select a payment method');
+                    return;
+                }
+                
+                const methodType = selectedMethod.getAttribute('data-method');
+                
+                if (methodType === 'card') {
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardName = document.getElementById('cardName').value;
+                    
+                    if (!cardNumber || !expiryDate || !cvv || !cardName) {
+                        alert('Please fill in all card details');
+                        return;
+                    }
+                }
+                
+                // Simulate payment processing
+                this.textContent = 'Processing...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Payment successful! Thank you for your subscription.');
+                    closePaymentModalFunc();
+                    this.textContent = 'Complete Payment';
+                    this.disabled = false;
+                }, 2000);
+            });
+            
+            // Format card number input
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '');
+                let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = formattedValue;
+            });
+            
+            // Format expiry date input
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                }
+                e.target.value = value;
+            });
+            
+            // Only allow numbers for CVV
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    closeMobileMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

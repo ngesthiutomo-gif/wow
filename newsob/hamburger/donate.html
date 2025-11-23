@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation - ONEBE News</title>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GAYA UMUM (DARI CSS UTAMA PORTALBERITA) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #ffffff; /* Latar belakang putih */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #0a2463;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Roboto Slab', serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background-color: #ffffff;
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            position: relative;
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 15px;
+            color: #777;
+        }
+
+        .hamburger-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hamburger-menu i {
+            font-size: 28px;
+        }
+
+        /* Navigation Styles */
+        nav {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e0e0e0;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #0a2463;
+            z-index: 200;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close-menu {
+            color: white;
+            cursor: pointer;
+        }
+
+        .close-menu i {
+            font-size: 24px;
+        }
+
+        .mobile-nav-heading {
+            padding: 10px 15px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 10px;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            padding: 0;
+        }
+
+        .mobile-nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            transition: background-color 0.2s;
+        }
+
+        .mobile-nav-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav-menu a svg {
+            margin-right: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Footer Styles - Updated to match first page */
+        footer {
+            background-color: #0a2463;
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #D92818;
+        }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links .facebook-link {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        .social-links .twitter-link {
+            background-color: #1da1f2;
+            color: white;
+        }
+
+        .social-links .instagram-link {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+        }
+
+        .social-links .youtube-link {
+            background-color: #FF0000;
+            color: white;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Newsletter Form Styles */
+        .footer-section form input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-section form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-section form button {
+            background-color: #D92818;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-section form button:hover {
+            background-color: #b71c1c;
+        }
+
+        /* --- GAYA KHUSUS HALAMAN DONASI --- */
+        .donation-page {
+            padding: 60px 0;
+            min-height: calc(100vh - 200px);
+            background-color: #ffffff; /* Background putih */
+        }
+
+        .donation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* --- Bagian Kiri: Formulir Donasi --- */
+        .donation-form-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .donation-main-icon {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            text-align: center;
+        }
+
+        .donation-main-icon .favorite-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            color: #d60404;
+            width: 70px;
+            height: 70px;
+        }
+
+        .donation-main-icon .add-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+        }
+
+        .donation-form-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #0a2463;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .donation-form-section p {
+            color: #6c757d;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .donation-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 63.1%;
+            height: 100%;
+            background-color: #28a745;
+            transition: width 0.5s ease-in-out;
+        }
+    
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .donation-type-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .donation-type-options .radio-card {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .donation-type-options input[type="radio"] {
+            display: none;
+        }
+
+        .donation-type-options .radio-card:hover {
+            border-color: #0a2463;
+        }
+
+        .donation-type-options input[type="radio"]:checked + .radio-card {
+            background-color: #f0f4f8;
+            border-color: #0a2463;
+            font-weight: 600;
+            color: #0a2463;
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .amount-options button {
+            padding: 15px;
+            border: 1px solid #ced4da;
+            background-color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-options button:hover, .amount-options button.active {
+            background-color: #0a2463;
+            color: #fff;
+            border-color: #0a2463;
+        }
+
+        .amount-options input[type="number"] {
+            padding: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .btn-donate {
+            width: 100%;
+            padding: 15px;
+            background-color: #0a2463;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .btn-donate:hover {
+            background-color: #071846;
+        }
+
+        /* --- Bagian Kanan: Informasi Pendukung --- */
+        .donation-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #0a2463;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .impact-stat-item span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2463;
+        }
+
+        .impact-stat-item p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .recent-donations-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .recent-donations-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .recent-donations-list li:last-child {
+            border-bottom: none;
+        }
+
+        .donor-name {
+            font-weight: 600;
+        }
+
+        .donor-amount {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .why-support-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .why-support-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .why-support-list svg {
+            color: #0a2463;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+    
+        /* Checkbox untuk anonim */
+        .form-group-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .form-group-checkbox input[type="checkbox"] {
+            width: auto;
+        }
+
+        /* Payment Modal Styles */
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .payment-modal.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .payment-modal-content {
+            background-color: #ffffff;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .payment-modal.active .payment-modal-content {
+            transform: scale(1);
+        }
+
+        .payment-modal-header {
+            background-color: #0a2463;
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-modal-header h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-payment-modal {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-modal-body {
+            padding: 30px;
+        }
+
+        .selected-plan {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #0a2463;
+        }
+
+        .selected-plan h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a2463;
+            margin-bottom: 5px;
+        }
+
+        .selected-plan p {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .payment-methods h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #0a2463;
+            background-color: rgba(10, 36, 99, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: #0a2463;
+            background-color: rgba(10, 36, 99, 0.1);
+        }
+
+        .payment-method-icon {
+            width: 50px;
+            height: 35px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .payment-method-icon svg {
+            font-size: 24px;
+            color: #0a2463;
+        }
+
+        .payment-method-info {
+            flex-grow: 1;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .payment-method-desc {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .payment-method-radio {
+            width: 20px;
+            height: 20px;
+            accent-color: #0a2463;
+        }
+
+        .card-details {
+            display: none;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .card-details.active {
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Roboto', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0a2463;
+            box-shadow: 0 0 0 3px rgba(10, 36, 99, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cancel-btn {
+            padding: 12px 24px;
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .confirm-payment-btn {
+            padding: 12px 24px;
+            background-color: #0a2463;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .confirm-payment-btn:hover {
+            background-color: #071846;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(10, 36, 99, 0.05);
+            border-radius: 8px;
+        }
+
+        .security-note svg {
+            color: #0a2463;
+            margin-right: 10px;
+        }
+
+        .security-note p {
+            font-size: 14px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .donation-container {
+                grid-template-columns: 1fr;
+            }
+            .amount-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: row;
+                gap: 0;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .donation-type-options {
+                flex-direction: column;
+            }
+            .amount-options {
+                grid-template-columns: 1fr;
+            }
+            .impact-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .payment-modal-content {
+                width: 95%;
+                margin: 10px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Utama (Sama seperti PortalBerita) -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i data-feather="file-text"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">ONEBE</span>
+                            <span class="logo-sub">news</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search news...">
+                        <i data-feather="search"></i>
+                    </div>
+                </div>
+                <div class="hamburger-menu">
+                    <i data-feather="menu"></i>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">World</a></li>
+                    <li><a href="../category/economy.html">Economy</a></li>
+                    <li><a href="../category/technology.html">Technology</a></li>
+                    <li><a href="../category/sport.html">Sport</a></li>
+                    <li><a href="../category/entertaiment.html">Entertainment</a></li>
+                    <li><a href="../category/culture.html">Culture</a></li>
+                    <li><a href="../category/politics.html">Politics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-feather="file-text"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">ONEBE</span>
+                        <span class="logo-sub">news</span>
+                    </div>
+                </div>
+            </a>
+            <div class="close-menu">
+                <i data-feather="x"></i>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-heading">Menu</div>
+         <ul class="mobile-nav-menu">
+            <li><a href="../hamburger/org.html"><i data-feather="git-branch" style="width: 20px; height: 20px; margin-right: 10px;"></i>Organizational Structure</a></li>
+            <li><a href="../hamburger/donate.html"><i data-feather="heart" style="width: 20px; height: 20px; margin-right: 10px;"></i>Donation</a></li>
+            <li><a href="../hamburger/submith.html"><i data-feather="send" style="width: 20px; height: 20px; margin-right: 10px;"></i>Submit News</a></li>
+            <li><a href="../hamburger/contacts.html"><i data-feather="mail" style="width: 20px; height: 20px; margin-right: 10px;"></i>Contact Us</a></li>
+            <li><a href="../hamburger/login.html"><i data-feather="log-in" style="width: 20px; height: 20px; margin-right: 10px;"></i>Login</a></li>
+            <li><a href="../hamburger/subscribe.html"><i data-feather="star" style="width: 20px; height: 20px; margin-right: 10px;"></i>Subscribe</a></li>
+        </ul>
+
+        <div class="mobile-nav-heading">Categories</div>
+      <ul class="mobile-nav-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">World</a></li>
+            <li><a href="../category/economy.html">Economy</a></li>
+            <li><a href="../category/technology.html">Technology</a></li>
+            <li><a href="../category/sport.html">Sport</a></li>
+            <li><a href="../category/eintertaiment.html">Entertaiment</a></li>
+            <li><a href="../category/culture.html">Culture</a></li>
+            <li><a href="../category/politics.html">Politics</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <!-- Konten Utama Halaman Donasi -->
+    <main class="donation-page">
+        <div class="container">
+            <div class="donation-container">
+                
+                <!-- Kolom Kiri: Formulir Donasi -->
+                <section class="donation-form-section">
+                    <div class="donation-main-icon">
+                        <i data-feather="heart" class="favorite-icon"></i>
+                        <i data-feather="plus" class="add-icon"></i>
+                    </div>
+
+                    <h1>Support Independent Journalism</h1>
+                    <p>Help us continue to deliver in-depth and independent news that matters to community.</p>
+
+                    <div class="donation-progress">
+                        <div class="progress-info">
+                            <span>Rp 66.3 Million Raised</span>
+                            <span>63.1%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p style="text-align: right; font-size: 0.9rem; margin-top: 5px;">Target: Rp 105 Million</p>
+                    </div>
+
+                    <form id="donation-form">
+                        <div class="form-group">
+                            <label>Donation Type</label>
+                            <div class="donation-type-options">
+                                <label>
+                                    <input type="radio" name="donation_type" value="once" checked>
+                                    <div class="radio-card">One Time</div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="donation_type" value="monthly">
+                                    <div class="radio-card">Monthly</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Amount (Rp)</label>
+                            <div class="amount-options">
+                                <button type="button" class="amount-btn">50,000</button>
+                                <button type="button" class="amount-btn active">100,000</button>
+                                <button type="button" class="amount-btn">200,000</button>
+                                <button type="button" class="amount-btn">500,000</button>
+                                <button type="button" class="amount-btn">1,000,000</button>
+                                <input type="number" id="custom-amount" placeholder="Other" min="10000">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Personal Information</label>
+                            <input type="text" id="full-name" placeholder="Full Name" required>
+                            <input type="email" id="email" placeholder="Email Address" style="margin-top: 10px;" required>
+                            
+                            <!-- Opsi Anonim -->
+                            <div class="form-group-checkbox" style="margin-top: 15px;">
+                                <label for="donate-anonymously">
+                                    <input type="checkbox" id="donate-anonymously">
+                                    Donate Anonymously
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-donate">Donate Now</button>
+                    </form>
+                </section>
+
+                <!-- Kolom Kanan: Informasi Pendukung -->
+                <aside class="donation-info-section">
+                    <div class="info-card">
+                        <h3>Your Impact</h3>
+                        <div class="impact-stats">
+                            <div class="impact-stat-item">
+                                <span>1,250+</span>
+                                <p>Articles Published</p>
+                            </div>
+                            <div class="impact-stat-item">
+                                <span>45</span>
+                                <p>In-depth Investigations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Recent Donations</h3>
+                        <ul class="recent-donations-list">
+                            <li>
+                                <span class="donor-name">Anonymous</span>
+                                <span class="donor-amount">Rp 1,000,000</span>
+                            </li>
+                            <li>
+                                <span class="donor-name">Budi Santoso</span>
+                                <span class="donor-amount">Rp 500,000</span>
+                            </li>
+                            <li>
+                                <span class="donor-name">Anonymous</span>
+                                <span class="donor-amount">Rp 200,000</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Why Support Us?</h3>
+                        <ul class="why-support-list">
+                            <li>
+                                <i data-feather="check-circle"></i>
+                                <span>100% Independent, free from corporate influence.</span>
+                            </li>
+                            <li>
+                                <i data-feather="check-circle"></i>
+                                <span>Focused on important investigative journalism.</span>
+                            </li>
+                            <li>
+                                <i data-feather="check-circle"></i>
+                                <span>Your support directly funds our reporters.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <div class="payment-modal-header">
+                <h3>Complete Your Donation</h3>
+                <button class="close-payment-modal" id="closePaymentModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="payment-modal-body">
+                <div class="selected-plan">
+                    <h4>Donation Details</h4>
+                    <p id="donationDetails">One Time - Rp 100,000</p>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>Choose Payment Method</h4>
+                    
+                    <!-- Credit/Debit Card -->
+                    <div class="payment-method" data-method="card">
+                        <div class="payment-method-icon">
+                            <i data-feather="credit-card"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Credit/Debit Card</div>
+                            <div class="payment-method-desc">Visa, Mastercard, American Express</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="card">
+                    </div>
+                    
+                    <!-- Card Details Form -->
+                    <div class="card-details" id="cardDetails">
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="form-row">
+                            <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" maxlength="5">
+                            <input type="text" id="cvv" class="form-control" placeholder="CVV" maxlength="4">
+                        </div>
+                        <input type="text" id="cardName" class="form-control" placeholder="Cardholder Name">
+                    </div>
+                    
+                    <!-- PayPal -->
+                    <div class="payment-method" data-method="paypal">
+                        <div class="payment-method-icon">
+                            <i data-feather="dollar-sign"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">PayPal</div>
+                            <div class="payment-method-desc">Fast and secure payment</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="paypal">
+                    </div>
+                    
+                    <!-- Apple Pay -->
+                    <div class="payment-method" data-method="applepay">
+                        <div class="payment-method-icon">
+                            <i data-feather="smartphone"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Apple Pay</div>
+                            <div class="payment-method-desc">Pay with Apple devices</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="applepay">
+                    </div>
+                    
+                    <!-- Google Pay -->
+                    <div class="payment-method" data-method="googlepay">
+                        <div class="payment-method-icon">
+                            <i data-feather="chrome"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Google Pay</div>
+                            <div class="payment-method-desc">Quick and easy payment</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="googlepay">
+                    </div>
+                    
+                    <!-- Bank Transfer -->
+                    <div class="payment-method" data-method="bank">
+                        <div class="payment-method-icon">
+                            <i data-feather="briefcase"></i>
+                        </div>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">Bank Transfer</div>
+                            <div class="payment-method-desc">Direct bank transfer</div>
+                        </div>
+                        <input type="radio" name="payment-method" class="payment-method-radio" value="bank">
+                    </div>
+                </div>
+                
+                <div class="security-note">
+                    <i data-feather="shield"></i>
+                    <p>Your payment information is secure and encrypted. We comply with PCI DSS standards to ensure your data is protected.</p>
+                </div>
+            </div>
+            <div class="payment-modal-footer">
+                <button class="cancel-btn" id="cancelPayment">Cancel</button>
+                <button class="confirm-payment-btn" id="confirmPayment">Complete Donation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - Updated to match first page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ONEBE NEWS</h3>
+                    <p>Delivering reliable and timely news coverage from around world since 2010. Our commitment to journalistic excellence ensures you stay informed on stories that matter.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/onebenews" class="facebook-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/onebenews" class="twitter-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/onebenews" class="instagram-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/onebenews" class="youtube-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="world.html">World</a></li>
+                        <li><a href="economy.html">Business</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="entertainment.html">Entertainment</a></li>
+                        <li><a href="science.html">Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get latest news delivered directly to your inbox</p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; border: none; margin-bottom: 10px;">
+                        <button type="submit" style="background-color: #ffffff; color: #0a2463; border: none; padding: 10px 15px; cursor: pointer; font-weight: 500;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 ONEBE NEWS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Feather Icons
+            feather.replace();
+            
+            // Fungsionalitas Menu Mobile
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.overlay');
+            
+            // Open mobile menu
+            hamburgerMenu.addEventListener('click', function() {
+                mobileNav.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close mobile menu
+            closeMenu.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close mobile menu when clicking on overlay
+            overlay.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Fungsionalitas Tombol Jumlah Donasi
+            const amountButtons = document.querySelectorAll('.amount-btn');
+            const customAmountInput = document.getElementById('custom-amount');
+            
+            amountButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    amountButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    customAmountInput.value = '';
+                });
+            });
+            
+            // Custom amount input
+            customAmountInput.addEventListener('input', function() {
+                if (this.value) {
+                    amountButtons.forEach(btn => btn.classList.remove('active'));
+                }
+            });
+
+            // Fungsionalitas Opsi Donasi Anonim
+            const anonymousCheckbox = document.getElementById('donate-anonymously');
+            const fullNameInput = document.getElementById('full-name');
+
+            anonymousCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    // If checked, empty and disable name input
+                    fullNameInput.value = '';
+                    fullNameInput.disabled = true;
+                    fullNameInput.style.backgroundColor = '#e9ecef'; // Give visual indicator
+                } else {
+                    // If not checked, re-enable name input
+                    fullNameInput.disabled = false;
+                    fullNameInput.style.backgroundColor = '#ffffff'; // Return color
+                }
+            });
+            
+            // Payment modal functionality
+            const donationForm = document.getElementById('donation-form');
+            const paymentModal = document.getElementById('paymentModal');
+            const closePaymentModal = document.getElementById('closePaymentModal');
+            const cancelPayment = document.getElementById('cancelPayment');
+            const confirmPayment = document.getElementById('confirmPayment');
+            const donationDetails = document.getElementById('donationDetails');
+            const cardDetails = document.getElementById('cardDetails');
+            
+            // Donation form submission
+            donationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get donation details
+                const donationType = document.querySelector('input[name="donation_type"]:checked').value;
+                let amount = '';
+                
+                // Check if custom amount is filled
+                if (customAmountInput.value) {
+                    amount = 'Rp ' + parseInt(customAmountInput.value).toLocaleString('id-ID');
+                } else {
+                    // Get active button
+                    const activeButton = document.querySelector('.amount-btn.active');
+                    if (activeButton) {
+                        amount = 'Rp ' + parseInt(activeButton.textContent.replace(',', '')).toLocaleString('id-ID');
+                    }
+                }
+                
+                // Update donation details
+                donationDetails.textContent = `${donationType === 'once' ? 'One Time' : 'Monthly'} - ${amount}`;
+                
+                // Show payment modal
+                paymentModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close payment modal
+            function closePaymentModalFunc() {
+                paymentModal.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Reset form
+                document.querySelectorAll('.payment-method').forEach(method => {
+                    method.classList.remove('selected');
+                });
+                cardDetails.classList.remove('active');
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('expiryDate').value = '';
+                document.getElementById('cvv').value = '';
+                document.getElementById('cardName').value = '';
+            }
+            
+            closePaymentModal.addEventListener('click', closePaymentModalFunc);
+            cancelPayment.addEventListener('click', closePaymentModalFunc);
+            
+            // Payment method selection
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    
+                    // Check radio button
+                    const radio = this.querySelector('.payment-method-radio');
+                    radio.checked = true;
+                    
+                    // Show/hide card details based on selection
+                    const selectedMethod = this.getAttribute('data-method');
+                    if (selectedMethod === 'card') {
+                        cardDetails.classList.add('active');
+                    } else {
+                        cardDetails.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Confirm payment
+            confirmPayment.addEventListener('click', function() {
+                const selectedMethod = document.querySelector('.payment-method.selected');
+                
+                if (!selectedMethod) {
+                    alert('Please select a payment method');
+                    return;
+                }
+                
+                const methodType = selectedMethod.getAttribute('data-method');
+                
+                if (methodType === 'card') {
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardName = document.getElementById('cardName').value;
+                    
+                    if (!cardNumber || !expiryDate || !cvv || !cardName) {
+                        alert('Please fill in all card details');
+                        return;
+                    }
+                }
+                
+                // Simulate payment processing
+                this.textContent = 'Processing...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Thank you for your donation! Your support helps us continue delivering quality journalism.');
+                    closePaymentModalFunc();
+                    this.textContent = 'Complete Donation';
+                    this.disabled = false;
+                    
+                    // Reset donation form
+                    donationForm.reset();
+                    amountButtons.forEach(btn => btn.classList.remove('active'));
+                    amountButtons[1].classList.add('active'); // Set default to 100,000
+                }, 2000);
+            });
+            
+            // Format card number input
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '');
+                let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = formattedValue;
+            });
+            
+            // Format expiry date input
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                }
+                e.target.value = value;
+            });
+            
+            // Only allow numbers for CVV
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        });
+    </script>
+</body>
+</html>

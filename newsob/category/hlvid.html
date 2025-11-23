@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video News - ONEBE News</title>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GAYA UMUM (DARI CSS UTAMA PORTALBERITA) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #0a2463;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Roboto Slab', serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background-color: #ffffff;
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            position: relative;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            width: 100%;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 15px;
+            color: #777;
+        }
+
+        .hamburger-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Navigation Styles */
+        nav {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e0e0e0;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #0a2463;
+            z-index: 200;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close-menu {
+            color: white;
+            cursor: pointer;
+        }
+
+        .mobile-nav-heading {
+            padding: 10px 15px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 10px;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            padding: 0;
+        }
+
+        .mobile-nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            transition: background-color 0.2s;
+        }
+
+        .mobile-nav-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav-menu a svg {
+            margin-right: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+        
+        /* --- GAYA KHUSUS HALAMAN VIDEO --- */
+
+        /* Header Kategori */
+        .category-header {
+            background-color: #f0f0f0;
+            padding: 40px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .category-header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .category-header-content i {
+            font-size: 48px;
+            color: #0a2463;
+        }
+
+        .category-header-content h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .category-header-content p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Grid Video */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .video-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        /* Video Player */
+        .video-player {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* Rasio aspek 16:9 */
+            background-color: #000;
+        }
+
+        .video-player video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Memastikan video memenuhi container tanpa distorsi */
+        }
+        
+        .video-card-content {
+            padding: 20px;
+        }
+
+        .video-card-category {
+            display: inline-block;
+            background-color: #0a2463;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .video-card h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .video-card-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .video-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .video-card-author, .video-card-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-card-author i, .video-card-date i {
+            font-size: 16px;
+        }
+
+        /* --- GAYA KHUSUS UNTUK FOOTER --- */
+        footer {
+            background-color: #0a2463;
+            color: #ffffff;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #D92818;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #cccccc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links .facebook-link {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        .social-links .twitter-link {
+            background-color: #1da1f2;
+            color: white;
+        }
+
+        .social-links .instagram-link {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+        }
+
+        .social-links .youtube-link {
+            background-color: #FF0000;
+            color: white;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            footer {
+                padding: 40px 0 20px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: row;
+                gap: 0;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            nav {
+                display: none;
+            }
+
+            .category-header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-header-content h1 {
+                font-size: 24px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 0;
+            }
+        }
+
+        /* Form Styles */
+        .newsletter-form {
+            margin-top: 15px;
+        }
+
+        .newsletter-form input {
+            padding: 10px;
+            width: 100%;
+            border: none;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .newsletter-form button {
+            background-color: #ffffff;
+            color: #0a2463;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0a2463;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Utama -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i data-feather="file-text"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">ONEBE</span>
+                            <span class="logo-sub">news</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search news...">
+                        <i data-feather="search"></i>
+                    </div>
+                </div>
+                <div class="hamburger-menu">
+                    <i data-feather="menu"></i>
+                </div>
+            </div>
+            <nav>
+              <ul class="nav-menu">
+                    <li class="active"><a href="index.html">Home</a></li>
+                    <li><a href="#">World</a></li>
+                    <li><a href="../category/economy.html">Economy</a></li>
+                    <li><a href="../category/technology.html">Technology</a></li>
+                    <li><a href="../category/sport.html">Sport</a></li>
+                    <li><a href="../category/entertaiment.html">Entertainment</a></li>
+                    <li><a href="../category/culture.html">Culture</a></li>
+                    <li><a href="../category/politics.html">Politics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <a href="index.html" class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-feather="file-text"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">ONEBE</span>
+                        <span class="logo-sub">news</span>
+                    </div>
+                </div>
+            </a>
+            <div class="close-menu">
+                <i data-feather="x"></i>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-heading">Menu</div>
+         <ul class="mobile-nav-menu">
+            <li><a href="../hamburger/org.html"><i data-feather="git-branch" style="width: 20px; height: 20px; margin-right: 10px;"></i>Organizational Structure</a></li>
+            <li><a href="../hamburger/donate.html"><i data-feather="heart" style="width: 20px; height: 20px; margin-right: 10px;"></i>Donation</a></li>
+            <li><a href="../hamburger/submith.html"><i data-feather="send" style="width: 20px; height: 20px; margin-right: 10px;"></i>Submit News</a></li>
+            <li><a href="../hamburger/contacts.html"><i data-feather="mail" style="width: 20px; height: 20px; margin-right: 10px;"></i>Contact Us</a></li>
+            <li><a href="../hamburger/login.html"><i data-feather="log-in" style="width: 20px; height: 20px; margin-right: 10px;"></i>Login</a></li>
+            <li><a href="../hamburger/subscribe.html"><i data-feather="star" style="width: 20px; height: 20px; margin-right: 10px;"></i>Subscribe</a></li>
+        </ul>
+
+        <div class="mobile-nav-heading">Categories</div>
+           <ul class="mobile-nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">World</a></li>
+            <li><a href="../category/economy.html">Economy</a></li>
+            <li><a href="../category/technology.html">Technology</a></li>
+            <li><a href="../category/sport.html">Sport</a></li>
+            <li><a href="../category/eintertaiment.html">Entertainment</a></li>
+            <li><a href="../category/culture.html">Culture</a></li>
+            <li><a href="../category/politics.html">Politics</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <!-- Header Kategori -->
+    <section class="category-header">
+        <div class="container">
+            <div class="category-header-content">
+                <i data-feather="video"></i>
+                <div>
+                    <h1>Video News</h1>
+                    <p>Watch exclusive coverage, in-depth documentaries, and recordings of important events directly from the ONEBE News video team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Konten Utama Halaman Video -->
+    <main class="container">
+        <div class="video-grid">
+            <!-- Video 1 -->
+            <article class="video-card">
+                <div class="video-player">
+                    <!-- Ganti 'src' dengan URL video Anda dan 'poster' dengan gambar thumbnail Anda -->
+                    <video controls poster="https://picsum.photos/seed/video-thumbnail-documentary/640/360.jpg">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-card-content">
+                    <span class="video-card-category">Documentary</span>
+                    <h2>Behind the Scenes of Indonesia's Latest Film Production</h2>
+                    <p class="video-card-excerpt">Follow the creative team's journey in realizing a cinematographic masterpiece, from pre-production to theatrical release.</p>
+                    <div class="video-card-meta">
+                        <span class="video-card-author"><i data-feather="user"></i> ONEBE News Video Team</span>
+                        <span class="video-card-date"><i data-feather="calendar"></i> June 14, 2023</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Video 2 -->
+            <article class="video-card">
+                <div class="video-player">
+                    <video controls poster="https://picsum.photos/seed/video-thumbnail-interview/640/360.jpg">
+                        <source src="https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-card-content">
+                    <span class="video-card-category">Exclusive Interview</span>
+                    <h2>Casual Conversation with the Minister of Technology about Digitalization</h2>
+                    <p class="video-card-excerpt">The Minister shares the government's vision and strategy in promoting digital transformation across various sectors.</p>
+                    <div class="video-card-meta">
+                        <span class="video-card-author"><i data-feather="user"></i> Sarah Lestari</span>
+                        <span class="video-card-date"><i data-feather="calendar"></i> June 13, 2023</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Video 3 -->
+            <article class="video-card">
+                <div class="video-player">
+                    <video controls poster="https://picsum.photos/seed/video-thumbnail-sports-highlight/640/360.jpg">
+                        <source src="https://sample-videos.com/video321/mp4/480/big_buck_bunny_480p_1mb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-card-content">
+                    <span class="video-card-category">Sports</span>
+                    <h2>Highlights of the Last Liga 1 Match: Drama in the Final Minutes</h2>
+                    <p class="video-card-excerpt">Watch again the spectacular goals and crucial moments that determined this week's match result.</p>
+                    <div class="video-card-meta">
+                        <span class="video-card-author"><i data-feather="user"></i> Budi Santoso</span>
+                        <span class="video-card-date"><i data-feather="calendar"></i> June 12, 2023</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Video 4 -->
+            <article class="video-card">
+                <div class="video-player">
+                    <video controls poster="https://picsum.photos/seed/video-thumbnail-tech-review/640/360.jpg">
+                        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-card-content">
+                    <span class="video-card-category">Technology</span>
+                    <h2>In-depth Review: The Latest Gaming Laptop in the Indonesian Market</h2>
+                    <p class="video-card-excerpt">We test the performance, battery, and excellent features of the gaming laptop awaited by gamers.</p>
+                    <div class="video-card-meta">
+                        <span class="video-card-author"><i data-feather="user"></i> Technology Team</span>
+                        <span class="video-card-date"><i data-feather="calendar"></i> June 11, 2023</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer - Menggunakan footer dari halaman pertama -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ONEBE NEWS</h3>
+                    <p>Delivering reliable and timely news coverage from around the world since 2010. Our commitment to journalistic excellence ensures you stay informed on the stories that matter.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/onebenews" class="facebook-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/onebenews" class="twitter-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/onebenews" class="instagram-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/onebenews" class="youtube-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="advertise.html">Advertise</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="world.html">World</a></li>
+                        <li><a href="economy.html">Business</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="entertainment.html">Entertainment</a></li>
+                        <li><a href="science.html">Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get the latest news delivered directly to your inbox</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 ONEBE NEWS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Element -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Feather Icons
+            feather.replace();
+            
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.overlay');
+            const newsletterForm = document.getElementById('newsletter-form');
+            const notification = document.getElementById('notification');
+            
+            // Open mobile menu
+            hamburgerMenu.addEventListener('click', function() {
+                mobileNav.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close mobile menu
+            closeMenu.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close mobile menu when clicking on overlay
+            overlay.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Newsletter form submission
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('newsletter-email').value;
+                
+                // Validate email
+                if (!validateEmail(email)) {
+                    showNotification('Please enter a valid email address');
+                    return;
+                }
+                
+                // Here you would normally send the email to your server
+                // For this example, we'll just show a success message
+                showNotification('Thank you for subscribing to our newsletter!');
+                newsletterForm.reset();
+            });
+            
+            // Email validation function
+            function validateEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+            
+            // Show notification function
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
